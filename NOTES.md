@@ -6,7 +6,7 @@
 - [x] Create the `solution` branch from `main`.
 - [x] Implement Tier 1 reading acceptance and window summaries.
 - [x] Add focused Tier 1 edge-case tests and run `npm test`.
-- [ ] Implement Tier 2 gap detection using the same acceptance rules, if time permits.
+- [x] Implement Tier 2 gap detection using the same acceptance rules, if time permits.
 - [ ] Add gap-detection tests, if implemented.
 - [ ] Run the CLI against the sample data and review the final diff.
 - [ ] Update these notes with completed work, skipped work, assumptions, and next steps.

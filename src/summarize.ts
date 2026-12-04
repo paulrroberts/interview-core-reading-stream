@@ -40,7 +40,9 @@ export function summarize(readings: Reading[], config: Config): WindowSummary[] 
     }
   }
 
-  return summaries.sort((a, b) =>
-    a.deviceId < b.deviceId ? -1 : a.deviceId > b.deviceId ? 1 : a.windowStart - b.windowStart,
-  );
+  return summaries.sort((a, b) => {
+    if (a.deviceId < b.deviceId) return -1;
+    if (a.deviceId > b.deviceId) return 1;
+    return a.windowStart - b.windowStart;
+  });
 }
