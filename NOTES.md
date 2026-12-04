@@ -10,7 +10,7 @@
 - [x] Add gap-detection tests, if implemented.
 - [x] Run the CLI against the sample data and review the final diff.
 - [x] Update these notes with completed work, skipped work, assumptions, and next steps.
-- [ ] Review any AI session transcript before adding it to `transcripts/`.
+- [x] Review any AI session transcript before adding it to `transcripts/`.
 - [ ] Commit the finished work and record the submission SHA.
 
 ## Completed
