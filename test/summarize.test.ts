@@ -114,6 +114,37 @@ test('only accepted readings move the newest timestamp forward', () => {
   assert.deepEqual(out, [{ deviceId: 'a', windowStart: 0, count: 2, min: 1, max: 3, avg: 2 }]);
 });
 
+test('an invalid first arrival still claims its sequence number', () => {
+  const out = summarize([r('a', 1_000, null, 7), r('a', 1_000, 50, 7), r('a', 2_000, 10, 8)], config);
+  assert.deepEqual(out, [{ deviceId: 'a', windowStart: 0, count: 1, min: 10, max: 10, avg: 10 }]);
+});
+
+test('an accepted out-of-order reading does not move the lateness watermark backward', () => {
+  // After 10 s is accepted, 4.999 s is too late even though 5 s was accepted in between.
+  const out = summarize([r('a', 10_000, 1), r('a', 5_000, 3), r('a', 4_999, 100)], config);
+  assert.deepEqual(out, [{ deviceId: 'a', windowStart: 0, count: 2, min: 1, max: 3, avg: 2 }]);
+});
+
+test('negative timestamps use the preceding window', () => {
+  const out = summarize([r('a', -1, 1), r('a', 0, 2)], config);
+  assert.deepEqual(out, [
+    { deviceId: 'a', windowStart: -60_000, count: 1, min: 1, max: 1, avg: 1 },
+    { deviceId: 'a', windowStart: 0, count: 1, min: 2, max: 2, avg: 2 },
+  ]);
+});
+
+test('sorts device IDs by plain string comparison', () => {
+  const out = summarize([r('a', 1_000, 1), r('B', 1_000, 2)], config);
+  assert.deepEqual(out.map((w) => w.deviceId), ['B', 'a']);
+});
+
+test('does not modify the input array or its readings', () => {
+  const readings = [r('a', 2_000, 2), r('a', 1_000, 1)];
+  const original = structuredClone(readings);
+  summarize(readings, config);
+  assert.deepEqual(readings, original);
+});
+
 test('runs on the sample data', () => {
   const readings: Reading[] = JSON.parse(readFileSync(new URL('../data/sample.json', import.meta.url), 'utf8'));
   const out = summarize(readings, config);
