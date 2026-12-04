@@ -11,7 +11,7 @@
 - [x] Run the CLI against the sample data and review the final diff.
 - [x] Update these notes with completed work, skipped work, assumptions, and next steps.
 - [x] Review any AI session transcript before adding it to `transcripts/`.
-- [ ] Commit the finished work and record the submission SHA.
+- [x] Commit the finished work and record the submission SHA.
 
 ## Completed
 

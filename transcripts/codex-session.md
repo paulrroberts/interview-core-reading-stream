@@ -468,3 +468,65 @@ I’ll commit the pending `NOTES.md` change first. Then I’ll prepare a redacte
 ## 77. Assistant
 
 The notes commit is complete. I identified the current conversation in the session log and will draft a transcript from visible messages only, omitting the attached images, tool records, and internal metadata.
+
+## 78. Assistant
+
+Committed the reviewed notes as `376c4a2` (`Document completed scope and next steps`). The working tree is clean.
+
+I prepared a [redacted transcript draft]([temporary transcript draft]) outside the repository. It contains the visible conversation and omits screenshots, tool records, internal metadata, and personal paths. I checked it for remaining home paths, email addresses, screenshot references, and credential-like text; none were found.
+
+Please review the draft. I have not added it to `transcripts/` or checked off the transcript item.
+
+## 79. User
+
+I have reviewed the draft and approve.
+
+## 80. Assistant
+
+I’ll copy the approved draft into `transcripts/` unchanged, check off the transcript item, and verify the copy matches what you reviewed.
+
+## 81. Assistant
+
+Added the approved draft unchanged as [transcripts/codex-session.md](repo/transcripts/codex-session.md) and checked off the transcript item in [NOTES.md](repo/NOTES.md).
+
+The copied file matches the reviewed draft exactly. Both changes are uncommitted for your review.
+
+## 82. User
+
+Let's commit it
+
+## 83. Assistant
+
+I’ll commit the reviewed transcript and checklist update, then report the commit SHA.
+
+## 84. Assistant
+
+Committed the reviewed transcript and checklist update as `92e6142e4f52c404cdbbc891daebf0dcdece95fe` (`Add reviewed AI session transcript`). The `solution` working tree is clean.
+
+## 85. User
+
+what is left?
+
+## 86. Assistant
+
+I’ll check the remaining checklist item and Git remote so I can distinguish what’s finished locally from what’s still needed for submission.
+
+## 87. Assistant
+
+The implementation, tests, CLI check, notes, and transcript are committed. The working tree is clean.
+
+What remains is submission:
+
+1. The final `NOTES.md` checkbox is still open. The current commit SHA is `92e6142e4f52c404cdbbc891daebf0dcdece95fe`.
+2. The `solution` branch has no configured upstream, so its GitHub availability has not been verified. It needs to be pushed before that SHA can be reviewed remotely.
+3. Send the recruiter the repository URL and the **final SHA after any further commits**. If the repository is private, invite the GitHub account they supplied.
+
+The committed transcript stops before these last exchanges. Refreshing it is optional if you want the submission to include the entire session. I haven’t changed or pushed anything.
+
+## 88. User
+
+Let's include the entire session, commit, and push
+
+## 89. Assistant
+
+I’ll prepare an updated transcript draft through your latest message and compare it with the approved version. Your earlier review-first instruction still applies, so I’ll show you that exact change before putting it in the repository, committing, and pushing.
