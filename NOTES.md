@@ -4,7 +4,7 @@
 
 - [x] Read the requirements, source, configuration, and existing tests.
 - [x] Create the `solution` branch from `main`.
-- [ ] Implement Tier 1 reading acceptance and window summaries.
+- [x] Implement Tier 1 reading acceptance and window summaries.
 - [ ] Add focused Tier 1 edge-case tests and run `npm test`.
 - [ ] Implement Tier 2 gap detection using the same acceptance rules, if time permits.
 - [ ] Add gap-detection tests, if implemented.
@@ -24,4 +24,4 @@ Prioritize a clean Tier 1 implementation. Gap detection is the next task if time
 
 ## Completed, skipped, and next steps
 
-Planning and branch setup are complete. Implementation has not started. Update this section as work progresses.
+Branch setup and Tier 1 implementation are complete. Edge-case tests and the remaining checks are next.
