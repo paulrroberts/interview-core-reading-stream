@@ -9,19 +9,22 @@
 - [x] Implement Tier 2 gap detection using the same acceptance rules, if time permits.
 - [x] Add gap-detection tests, if implemented.
 - [x] Run the CLI against the sample data and review the final diff.
-- [ ] Update these notes with completed work, skipped work, assumptions, and next steps.
+- [x] Update these notes with completed work, skipped work, assumptions, and next steps.
 - [ ] Review any AI session transcript before adding it to `transcripts/`.
 - [ ] Commit the finished work and record the submission SHA.
 
-## Current scope
+## Completed
 
-Prioritize a clean Tier 1 implementation. Gap detection is the next task if time remains. Streaming and p95 are stretch work.
+Tier 1 summaries and Tier 2 gap detection share the same arrival-order acceptance rules. I added focused tests for both; `npm test` and the sample CLI run passed.
 
-## Assumptions to confirm during implementation
+## Skipped
 
-- A duplicate is identified by `deviceId` and `seq`, even if a resend carries a different timestamp or value.
-- Inputs conform to the declared types, and configuration values such as `windowMs` are valid.
+Bounded-memory streaming and p95. Streaming needs a separate design for closing windows and limiting sequence-number history; I prioritized complete, tested batch functions within the time available.
 
-## Completed, skipped, and next steps
+## Assumptions
 
-Branch setup and Tier 1 implementation are complete. Edge-case tests and the remaining checks are next.
+A duplicate is identified by device ID and sequence number, including when the first arrival was rejected. Readings follow the declared types, and configuration values are valid.
+
+## With more time
+
+Design and test the streaming memory bound, then consider p95 and additional numeric edge cases.
