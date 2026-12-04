@@ -7,7 +7,7 @@
 - [x] Implement Tier 1 reading acceptance and window summaries.
 - [x] Add focused Tier 1 edge-case tests and run `npm test`.
 - [x] Implement Tier 2 gap detection using the same acceptance rules, if time permits.
-- [ ] Add gap-detection tests, if implemented.
+- [x] Add gap-detection tests, if implemented.
 - [ ] Run the CLI against the sample data and review the final diff.
 - [ ] Update these notes with completed work, skipped work, assumptions, and next steps.
 - [ ] Review any AI session transcript before adding it to `transcripts/`.
